@@ -1,0 +1,79 @@
+CrossRemoteControl - Third-Party Notices
+========================================
+This document lists the third-party libraries used by CrossRemoteControl
+and fulfills the license obligations for each.
+
+---
+
+FFmpeg
+------
+License:   GNU Lesser General Public License v2.1 or later (LGPL-2.1+)
+Full text: licenses/LGPL-2.1.txt
+Website:   https://ffmpeg.org/
+Copyright: FFmpeg developers
+
+This product uses unmodified FFmpeg 8.0.1 linked dynamically as a shared
+library (DLL). The FFmpeg source code is available at:
+  https://github.com/FFmpeg/FFmpeg/tree/n8.0.1
+
+Per LGPL 2.1 Section 6(b): for three years from the date of distribution,
+you may also obtain the FFmpeg source code by writing to the project
+maintainer. Contact: https://github.com/RayWenCross/CrossRemoteControl
+
+---
+
+Qt 6
+----
+License:   GNU Lesser General Public License v3 (LGPL-3.0)
+Full text: licenses/LGPL-3.0.txt
+Website:   https://www.qt.io/
+Copyright: The Qt Company Ltd. and Qt contributors
+
+This product uses unmodified Qt 6 (Widgets, Network, Svg, OpenGLWidgets)
+linked dynamically as shared libraries (DLLs). Qt 6 source code is
+available at: https://code.qt.io/cgit/qt/qtbase.git/
+
+Per LGPL 3.0 Section 6: Qt is linked dynamically and its DLLs may be
+replaced by the user with functionally equivalent versions. The source
+code for the exact version of Qt used is available from the Qt project.
+
+---
+
+libdatachannel
+--------------
+License:   Mozilla Public License 2.0
+Full text: licenses/MPL-2.0.txt
+Website:   https://github.com/paullouisageneau/libdatachannel
+Copyright: Paul-Louis Ageneau and libdatachannel contributors (MPL 2.0)
+
+---
+
+libssh2
+-------
+License:   BSD 3-Clause License
+Full text: licenses/BSD-3-Clause.txt
+Website:   https://www.libssh2.org/
+Copyright: The libssh2 project contributors
+
+---
+
+libvterm
+--------
+License:   MIT License
+Full text: licenses/MIT.txt
+Website:   https://launchpad.net/libvterm
+Copyright: Leon Breedt
+
+---
+
+spdlog
+------
+License:   MIT License
+Full text: licenses/MIT.txt
+Website:   https://github.com/gabime/spdlog
+Copyright: Gabi Melman and spdlog contributors
+
+---
+
+Note: Node.js dependencies in server/ and web/ directories are governed
+by their respective package.json files and node_modules license files.

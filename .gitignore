@@ -1,0 +1,42 @@
+# Environment
+.env
+
+# Superpowers
+.superpowers/
+.claude/
+
+# Build
+build/
+cmake-build-*/
+dist/
+node_modules/
+output/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Database
+data/
+*.db
+
+# Go
+linux-service/vendor/
+*.test
+*.out
+
+# log
+logs/
+
+# Python
+__pycache__/
+*.pyc
+
+# Scripts
+/scripts/
+
+# docs
+docs/superpowers
+docs/user*

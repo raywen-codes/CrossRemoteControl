@@ -1,0 +1,14 @@
+{
+    "server_url": "wss://your-server.example.com:3000/ws",
+    "username": "",
+    "password": "",
+    "jwt_token": "",
+    "ssh_host": "localhost",
+    "ssh_port": 22,
+    "pid_file": "/var/run/crc.pid",
+    "socket_path": "/var/run/crc.sock",
+    "log_level": "info",
+    "log_path": "/var/log/crc/crc.log",
+    "default_pin": "",
+    "ice_servers": []
+}

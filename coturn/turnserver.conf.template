@@ -1,0 +1,45 @@
+# ============================================
+# CrossRemoteControl - Coturn TURN/STUN 服务器配置模板
+# 此文件由 docker-entrypoint.sh 通过 envsubst 渲染，
+# 所有变量来源于 .env 或 docker-compose.yml 的 environment 块。
+# ============================================
+
+# 监听端口
+listening-port=${TURN_PORT:-3478}
+
+# 外部 IP (生产环境需修改为实际公网 IP)
+external-ip=${TURN_EXTERNAL_IP}
+
+# ============================================
+# TURN REST API 认证 (use-auth-secret)
+# 客户端凭据由信令服务器使用 HMAC-SHA1 动态生成
+# username = "<timestamp>:<device_id>"
+# password = base64(HMAC-SHA1(shared-secret, username))
+# coturn 验证签名即可，无需静态用户列表
+# ============================================
+use-auth-secret
+static-auth-secret=${TURN_AUTH_SECRET}
+
+# 中继端口范围
+min-port=${TURN_RELAY_MIN:-49160}
+max-port=${TURN_RELAY_MAX:-49199}
+
+# 日志
+verbose
+log-file=stdout
+
+# 指纹 (增加安全性)
+fingerprint
+
+# 消息完整性
+no-multicast-peers
+
+# 总配额 (每用户)
+total-quota=100
+
+# 过期时间 (秒)
+stale-nonce=600
+
+# 性能调优
+mobility
+no-cli

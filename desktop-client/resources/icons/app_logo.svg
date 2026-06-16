@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48" fill="none">
+  <!-- Dual-node icon — 鲜明紫色调，透明背景 -->
+  <rect x="4" y="10" width="16" height="16" rx="4" fill="#B8A0E8"/>
+  <rect x="16" y="22" width="16" height="16" rx="4" fill="#D4C5F0"/>
+  <path d="M16 18 Q28 10 22 26" stroke="#E8E0F8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="12" cy="18" r="2.5" fill="white"/>
+  <circle cx="24" cy="30" r="2.5" fill="white"/>
+
+  <!-- App name — 与图标同行 -->
+  <text x="44" y="32" font-family="'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#E0D8F0">CrossRemoteControl</text>
+</svg>
