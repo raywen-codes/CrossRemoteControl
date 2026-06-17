@@ -63,7 +63,7 @@ services:
     ports:
       - "${TURN_PORT:-3478}:3478"
       - "${TURN_PORT:-3478}:3478/udp"
-      - "${TURN_RELAY_MIN:-49160}-${TURN_RELAY_MAX:-49199}:49160-49199/udp"
+      - "${TURN_RELAY_MIN:-49160}-${TURN_RELAY_MAX:-49199}:${TURN_RELAY_MIN:-49160}-${TURN_RELAY_MAX:-49199}/udp"
     environment:
       - TURN_PORT=${TURN_PORT:-3478}
       - TURN_EXTERNAL_IP=${TURN_EXTERNAL_IP:-127.0.0.1}

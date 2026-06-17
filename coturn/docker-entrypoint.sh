@@ -1,14 +1,17 @@
 #!/bin/sh
 # ============================================
 # Coturn 容器入口脚本
-# 使用 envsubst 将 .env 中的变量注入 turnserver.conf
+# 使用 sed 将环境变量注入 turnserver.conf
+# （coturn 镜像基于 Alpine，不含 envsubst，用 sed 替代）
 # ============================================
 
-# 仅替换显式列出的变量，避免误伤其他含 $ 的配置行
-ENVSUBST_VARS='$TURN_PORT $TURN_EXTERNAL_IP $TURN_AUTH_SECRET $TURN_RELAY_MIN $TURN_RELAY_MAX'
+sed \
+  -e "s|\${TURN_PORT:-3478}|${TURN_PORT:-3478}|g" \
+  -e "s|\${TURN_EXTERNAL_IP}|${TURN_EXTERNAL_IP}|g" \
+  -e "s|\${TURN_AUTH_SECRET}|${TURN_AUTH_SECRET}|g" \
+  -e "s|\${TURN_RELAY_MIN:-49160}|${TURN_RELAY_MIN:-49160}|g" \
+  -e "s|\${TURN_RELAY_MAX:-49199}|${TURN_RELAY_MAX:-49199}|g" \
+  /etc/coturn/turnserver.conf.template \
+  > /tmp/turnserver.conf
 
-envsubst "$ENVSUBST_VARS" \
-  < /etc/coturn/turnserver.conf.template \
-  > /etc/coturn/turnserver.conf
-
-exec turnserver -c /etc/coturn/turnserver.conf
+exec turnserver -c /tmp/turnserver.conf

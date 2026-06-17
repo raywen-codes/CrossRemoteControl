@@ -59,6 +59,24 @@ static bool checkHwEncoderD3D11(AVCodecID codec_id) {
         }
         ctx->hw_device_ctx = av_buffer_ref(hw_dev);
 
+        // When pix_fmt is a hardware format (AV_PIX_FMT_D3D11), FFmpeg
+        // requires hw_frames_ctx describing the GPU frame pool dimensions.
+        if (!is_qsv) {
+            AVBufferRef* hw_frames_ref = av_hwframe_ctx_alloc(hw_dev);
+            if (hw_frames_ref) {
+                AVHWFramesContext* frm = (AVHWFramesContext*)hw_frames_ref->data;
+                frm->format    = AV_PIX_FMT_D3D11;
+                frm->sw_format = AV_PIX_FMT_NV12;
+                frm->width     = ctx->width;
+                frm->height    = ctx->height;
+                if (av_hwframe_ctx_init(hw_frames_ref) >= 0) {
+                    ctx->hw_frames_ctx = hw_frames_ref;  // ownership transferred
+                } else {
+                    av_buffer_unref(&hw_frames_ref);
+                }
+            }
+        }
+
         ret = avcodec_open2(ctx, codec, nullptr);
 
         av_buffer_unref(&hw_dev);
