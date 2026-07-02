@@ -1,0 +1,17 @@
+[Unit]
+Description=CrossRemoteControl Linux Viewer Daemon
+After=network-online.target sshd.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/crcd run
+ExecStop=/usr/local/bin/crcd stop
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=crcd
+
+[Install]
+WantedBy=multi-user.target

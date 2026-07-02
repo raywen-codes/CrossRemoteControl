@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <!-- Top-left node -->
+  <rect x="1.5" y="2" width="8.5" height="8.5" rx="2.5" fill="#9B7FD4"/>
+  <!-- Bottom-right node -->
+  <rect x="14" y="13.5" width="8.5" height="8.5" rx="2.5" fill="#7C5CBF"/>
+  <!-- Connection arc -->
+  <path d="M6 10.5 Q15 3 14 17.5" stroke="#B8A0E8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- Inner dots -->
+  <circle cx="5.75" cy="6.25" r="1.5" fill="white"/>
+  <circle cx="18.25" cy="17.75" r="1.5" fill="white"/>
+</svg>

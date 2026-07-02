@@ -1,0 +1,83 @@
+services:
+  # ============================================
+  # 1. 信令服务器 (Signaling Server)
+  #    Node.js REST API + WebSocket 信令中继
+  #    端口: 3000
+  # ============================================
+  server:
+    build:
+      context: ./signaling-server
+      dockerfile: Dockerfile
+    container_name: crc-server
+    ports:
+      - "${SERVER_PORT:-3000}:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PORT=${SERVER_PORT:-3000}
+      - DB_PATH=${DB_PATH:-/app/data/crc.db}
+      - JWT_SECRET=${JWT_SECRET:-crc-dev-secret}
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_PASS=${ADMIN_PASS:-admin123}
+      - STUN_URL=stun:${TURN_EXTERNAL_IP:-127.0.0.1}:${TURN_PORT:-3478}
+      - TURN_URL=turn:${TURN_EXTERNAL_IP:-127.0.0.1}:${TURN_PORT:-3478}
+      - TURN_AUTH_SECRET=${TURN_AUTH_SECRET:-crc-turn-auth-secret}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - crc-net
+
+  # ============================================
+  # 2. Web 管理端 (Web Console)
+  #    React SPA → Nginx 静态服务 + API 代理
+  #    端口: 8080
+  # ============================================
+  web:
+    build:
+      context: ./web-console
+      dockerfile: Dockerfile
+    container_name: crc-web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      server:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - crc-net
+
+  # ============================================
+  # 3. Coturn TURN/STUN 服务器
+  #    提供 NAT 穿透和中继服务
+  #    端口: 3478 (STUN/TURN) + 中继范围
+  #    配置由 .env 统一驱动，容器启动时 envsubst 注入
+  # ============================================
+  coturn:
+    image: coturn/coturn:latest
+    container_name: crc-coturn
+    ports:
+      - "${TURN_PORT:-3478}:3478"
+      - "${TURN_PORT:-3478}:3478/udp"
+      - "${TURN_RELAY_MIN:-49160}-${TURN_RELAY_MAX:-49199}:${TURN_RELAY_MIN:-49160}-${TURN_RELAY_MAX:-49199}/udp"
+    environment:
+      - TURN_PORT=${TURN_PORT:-3478}
+      - TURN_EXTERNAL_IP=${TURN_EXTERNAL_IP:-127.0.0.1}
+      - TURN_AUTH_SECRET=${TURN_AUTH_SECRET:-crc-turn-auth-secret}
+      - TURN_RELAY_MIN=${TURN_RELAY_MIN:-49160}
+      - TURN_RELAY_MAX=${TURN_RELAY_MAX:-49199}
+    volumes:
+      - ./coturn/turnserver.conf.template:/etc/coturn/turnserver.conf.template:ro
+      - ./coturn/docker-entrypoint.sh:/usr/local/bin/docker-entrypoint.sh:ro
+    entrypoint: ["/usr/local/bin/docker-entrypoint.sh"]
+    restart: unless-stopped
+    networks:
+      - crc-net
+
+networks:
+  crc-net:
+    driver: bridge
